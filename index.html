@@ -224,7 +224,7 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 640px;
+      min-width: 600px;
       font-size: 13.5px;
     }
 
@@ -247,9 +247,15 @@
       left: 0;
       z-index: 2;
       background: var(--surface);
-      min-width: 185px;
+      width: 185px;
+      min-width: 170px;
+      max-width: 210px;
+      white-space: normal;
+      line-height: 1.25;
       color: var(--muted);
       font-weight: 500;
+      border-right: 1px solid var(--border);
+      box-shadow: 2px 0 8px rgba(0, 0, 0, 0.28);
     }
 
     thead th:first-child {
@@ -258,18 +264,19 @@
     }
 
     tr.subhead td {
-      background: rgba(255, 255, 255, 0.04);
+      background: #232035;
       color: var(--muted);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.07em;
-      padding: 7px 12px;
+      padding: 6px 12px;
       border-top: 1px solid var(--border);
     }
 
     tr.subhead td:first-child {
       background: #232035;
+      color: var(--green);
     }
 
     tbody tr:hover td {
@@ -483,10 +490,30 @@
     }
 
     @media (max-width: 640px) {
-      .container { padding: 14px 10px 44px; }
-      .title-group h1 { font-size: 19px; }
-      th:first-child, td:first-child { min-width: 145px; font-size: 12.5px; }
-      th, td { padding: 8px 9px; font-size: 12.5px; }
+      .container { padding: 12px 10px 44px; }
+      .title-group h1 { font-size: 18px; }
+      table { min-width: 0; }
+      th, td { padding: 7px 9px; font-size: 12px; }
+      thead th { padding: 9px 9px; min-width: 112px; }
+      th:first-child, td:first-child {
+        width: 106px;
+        min-width: 106px;
+        max-width: 112px;
+        padding: 7px 8px;
+        font-size: 11.5px;
+      }
+      thead th:first-child { min-width: 106px; }
+      tr.subhead td { padding: 5px 8px; font-size: 10.5px; }
+      .stock-icon { width: 20px; height: 20px; }
+      .player-head { gap: 6px; }
+      .player-name { font-size: 12.5px; }
+      .player-code { font-size: 10px; }
+      .char-select { max-width: 118px; font-size: 11px; padding: 4px 5px; margin-top: 5px; }
+      .char-static { font-size: 11px; margin-top: 5px; }
+      .verdict-card { padding: 12px 14px; }
+      .verdict-name { font-size: 17px; }
+      .recap-box { padding: 12px 14px; }
+      .recap-text { font-size: 13.5px; }
     }
   </style>
 </head>
@@ -639,7 +666,7 @@
               cells: teamDmg.map((v) => ({ text: v.toFixed(1), cls: v > 0 ? "warn" : "" })),
             },
             {
-              label: perGame ? "Damage Taken / Game (Opp / Team)" : "Damage Taken (Opp / Team)",
+              label: perGame ? "Dmg Taken / G (Opp / Team)" : "Dmg Taken (Opp / Team)",
               cells: sums.map((s, i) => {
                 const d = perGame ? games[i] : 1;
                 return { text: `${(s.damageTakenFromOpponents / d).toFixed(1)} / ${(s.damageTakenFromTeammates / d).toFixed(1)}`, cls: "" };
@@ -648,7 +675,7 @@
             ...(anyStockShare
               ? [
                   {
-                    label: perGame ? "Stocks / Game (Shared / Stolen)" : "Stocks (Shared / Stolen)",
+                    label: perGame ? "Stocks / G (Shr / Stl)" : "Stocks (Shared / Stolen)",
                     cells: sums.map((s, i) => ({
                       text: perGame
                         ? `${(s.stocksShared / games[i]).toFixed(2)} / ${(s.stocksStolen / games[i]).toFixed(2)}`
@@ -659,9 +686,9 @@
                 ]
               : []),
             {
-              label: "Opening Conversion Rate",
+              label: "Conversion Rate",
               cells: sums.map((s, i) => ({
-                text: `${(s.successfulConversions.ratio * 100).toFixed(1)}% (${s.successfulConversions.count} / ${s.successfulConversions.total})`,
+                text: `${(s.successfulConversions.ratio * 100).toFixed(1)}% (${s.successfulConversions.count}/${s.successfulConversions.total})`,
                 cls: hiMax(convRatios)[i] ? "hi" : "",
               })),
             },
@@ -707,7 +734,7 @@
         title: "Defense",
         rows: [
           {
-            label: perGame ? "Actions / Game (Roll / Air / Spot Dodge)" : "Actions (Roll / Air Dodge / Spot Dodge)",
+            label: perGame ? "Dodges / G (Roll / Air / Spot)" : "Dodges (Roll / Air / Spot)",
             cells: sums.map((s, i) => ({
               text: perGame
                 ? `${(s.rollCount / games[i]).toFixed(1)} / ${(s.airDodgeCount / games[i]).toFixed(1)} / ${(s.spotDodgeCount / games[i]).toFixed(1)}`
@@ -747,7 +774,7 @@
             })),
           },
           {
-            label: perGame ? "Actions / Game (WD / WL / DD / Ledge)" : "Actions (Wavedash / Waveland / Dash Dance / Ledgegrab)",
+            label: perGame ? "Tech / G (WD / WL / DD / Ldg)" : "Tech (WD / WL / DD / Ledge)",
             cells: sums.map((s, i) => ({
               text: perGame
                 ? `${(s.wavedashCount / games[i]).toFixed(1)} / ${(s.wavelandCount / games[i]).toFixed(1)} / ${(s.dashDanceCount / games[i]).toFixed(1)} / ${(s.ledgegrabCount / games[i]).toFixed(1)}`
@@ -769,19 +796,19 @@
         title: "General",
         rows: [
           {
-            label: "Inputs / Minute",
+            label: "Inputs / Min",
             cells: ipm.map((v, i) => ({ text: v.toFixed(1), cls: hiMax(ipm)[i] ? "hi" : "" })),
           },
           {
-            label: "Digital Inputs / Minute",
+            label: "Digital Inputs / Min",
             cells: dipm.map((v, i) => ({ text: v.toFixed(1), cls: hiMax(dipm)[i] ? "hi" : "" })),
           },
           {
-            label: "L-Cancel Success Rate",
+            label: "L-Cancel Rate",
             cells: sums.map((s, i) => {
               const tot = s.lCancelRate.success + s.lCancelRate.fail;
               const pct = tot > 0 ? (s.lCancelRate.success / tot) * 100 : 0;
-              return { text: `${pct.toFixed(0)}% (${s.lCancelRate.success} / ${tot})`, cls: hiMax(lcr)[i] ? "hi" : "" };
+              return { text: `${pct.toFixed(0)}% (${s.lCancelRate.success}/${tot})`, cls: hiMax(lcr)[i] ? "hi" : "" };
             }),
           },
         ],
@@ -796,15 +823,15 @@
           title: "Teamwork",
           rows: [
             {
-              label: perGame ? "Teammate Saves / Game" : "Teammate Saves",
+              label: perGame ? "Teammate Saves / G" : "Teammate Saves",
               cells: saves.map((v, i) => ({ text: perGame ? v.toFixed(2) : String(v), cls: hiMax(saves)[i] ? "hi" : "" })),
             },
             {
-              label: perGame ? "Failed Saves / Game" : "Failed Saves",
+              label: perGame ? "Failed Saves / G" : "Failed Saves",
               cells: failed.map((v) => ({ text: perGame ? v.toFixed(2) : String(v), cls: "" })),
             },
             {
-              label: perGame ? "Times Saved / Game" : "Times Saved by Teammate",
+              label: perGame ? "Times Saved / G" : "Times Saved",
               cells: timesSaved.map((v) => ({ text: perGame ? v.toFixed(2) : String(v), cls: "" })),
             },
           ],
@@ -854,7 +881,7 @@
       const bodyHtml = sections
         .map(
           (sec) => `
-          <tr class="subhead"><td colspan="${session.players.length + 1}">${esc(sec.title)}</td></tr>
+          <tr class="subhead"><td>${esc(sec.title)}</td><td colspan="${session.players.length}"></td></tr>
           ${sec.rows
             .map(
               (row) => `<tr>
