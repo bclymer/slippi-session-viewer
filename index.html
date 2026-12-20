@@ -326,10 +326,16 @@
       font-size: 12px;
       cursor: pointer;
     }
+    /* Opaque (14% green over #171525): Chromium paints the open option list with
+       the select's background, and a translucent one shows up over white. */
     .char-select.filtered {
       border-color: var(--green);
-      background: rgba(114, 213, 114, 0.14);
+      background: #243030;
       color: #fff;
+    }
+    .char-select option {
+      background: #171525;
+      color: var(--text);
     }
     .char-static {
       margin-top: 7px;
